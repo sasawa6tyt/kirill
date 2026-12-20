@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>🎄 Новогодние игры 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(180deg, #0a1a3a 0%, #1a3a6a 50%, #0d2b4e 100%);
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+  }
+  
+  /* Снег */
+  .snowflake {
+    position: fixed;
+    top: -10px;
+    color: #fff;
+    pointer-events: none;
+    animation: fall linear infinite;
+    z-index: 0;
+    user-select: none;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
+  }
+  
+  header {
+    text-align: center;
+    padding: 30px 20px 10px;
+    position: relative;
+    z-index: 2;
+  }
+  
+  h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255,215,0,0.5), 2px 2px 4px rgba(0,0,0,0.5);
+  }
+  
+  .subtitle {
+    color: #b8d4ff;
+    font-style: italic;
+    margin-top: 8px;
+  }
+  
+  /* Навигация по играм */
+  .game-nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .nav-btn {
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #c41e3a, #8b0000);
+    color: #fff;
+    border: 2px solid #ffd700;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s;
+    font-family: inherit;
+  }
+  
+  .nav-btn:hover, .nav-btn.active {
+    background: linear-gradient(135deg, #ffd700, #ffaa00);
+    color: #1a1a3a;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255,215,0,0.5);
+  }
+  
+  /* Контейнер игр */
+  .game-container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+    display: none;
+  }
+  
+  .game-container.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .game-title {
+    text-align: center;
+    font-size: 1.8rem;
+    color: #ffd700;
+    margin-bottom: 15px;
+  }
+  
+  .game-info {
+    text-align: center;
+    color: #b8d4ff;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+  }
+  
+  .score-display {
+    text-align: center;
+    font-size: 1.3rem;
+    color: #90ee90;
+    margin-bottom: 10px;
+  }
+  
+  /* Игра 1: Поймай снежинку */
+  #catchGame {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(255,215,0,0.3);
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: crosshair;
+  }
+  
+  .falling-snow {
+    position: absolute;
+    font-size: 2rem;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.1s;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.8));
+  }
+  
+  .falling-snow:hover {
+    transform: scale(1.3);
+  }
+  
+  .falling-snow.caught {
+    animation: caughtAnim 0.3s forwards;
+  }
+  
+  @keyframes caughtAnim {
+    to { transform: scale(2); opacity: 0; }
+  }
+  
+  /* Игра 2: Укрась ёлку */
+  #decorateGame {
+    text-align: center;
+  }
+  
+  .tree-area {
+    position: relative;
+    width: 350px;
+    height: 450px;
+    margin: 0 auto 20px;
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(255,215,0,0.3);
+    border-radius: 15px;
+    overflow: hidden;
+  }
+  
+  .tree-svg {
+    width: 100%;
+    height: 100%;
+  }
+  
+  .ornament-palette {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+  }
+  
+  .ornament-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 2rem;
+    border: 2px solid #ffd700;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .ornament-btn:hover, .ornament-btn.selected {
+    background: rgba(255,215,0,0.3);
+    transform: scale(1.15);
+    box-shadow: 0 0 15px rgba(255,215,0,0.5);
+  }
+  
+  .placed-ornament {
+    position: absolute;
+    font-size: 1.8rem;
+    cursor: grab;
+    user-select: none;
+    filter: drop-shadow(0 0 3px rgba(0,0,0,0.5));
+  }
+  
+  .placed-ornament:active {
+    cursor: grabbing;
+  }
+  
+  .reset-btn {
+    padding: 10px 25px;
+    background: linear-gradient(135deg, #2d5a2d, #1a3a1a);
+    color: #90ee90;
+    border: 2px solid #90ee90;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s;
+  }
+  
+  .reset-btn:hover {
+    background: linear-gradient(135deg, #90ee90, #2d5a2d);
+    color: #1a3a1a;
+  }
+  
+  /* Игра 3: Память */
+  #memoryGame {
+    text-align: center;
+  }
+  
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 400px;
+    margin: 0 auto 20px;
+  }
+  
+  .memory-card {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #c41e3a, #8b0000);
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    user-select: none;
+  }
+  
+  .memory-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255,215,0,0.4);
+  }
+  
+  .memory-card.flipped {
+    background: linear-gradient(135deg, #1a3a6a, #0a1a3a);
+    border-color: #90ee90;
+  }
+  
+  .memory-card.matched {
+    background: linear-gradient(135deg, #2d5a2d, #1a3a1a);
+    border-color: #90ee90;
+    cursor: default;
+    animation: matchPulse 0.5s;
+  }
+  
+  @keyframes matchPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+  
+  .timer-display {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #ffd700;
+    margin-bottom: 10px;
+  }
+  
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: #b8d4ff;
+    position: relative;
+    z-index: 2;
+  }
+  
+  /* Гирлянда */
+  .lights-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 25px;
+    display: flex;
+    justify-content: space-around;
+    z-index: 3;
+    pointer-events: none;
+  }
+  
+  .light-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-top: 5px;
+    animation: blink 2s infinite;
+  }
+  
+  .light-dot:nth-child(4n) { background: #ff4444; box-shadow: 0 0 8px #ff4444; }
+  .light-dot:nth-child(4n+1) { background: #44ff44; box-shadow: 0 0 8px #44ff44; animation-delay: 0.5s; }
+  .light-dot:nth-child(4n+2) { background: #ffd700; box-shadow: 0 0 8px #ffd700; animation-delay: 1s; }
+  .light-dot:nth-child(4n+3) { background: #44bbff; box-shadow: 0 0 8px #44bbff; animation-delay: 1.5s; }
+  
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  
+  /* Победное сообщение */
+  .win-message {
+    text-align: center;
+    font-size: 1.5rem;
+    color: #ffd700;
+    margin-top: 15px;
+    animation: popIn 0.5s;
+  }
+  
+  @keyframes popIn {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<div class="lights-bar" id="lightsBar"></div>
+
+<header>
+  <h1>🎮 Новогодние игры 🎄</h1>
+  <p class="subtitle">Выбери игру и веселись!</p>
+</header>
+
+<nav class="game-nav">
+  <button class="nav-btn active" onclick="showGame('catch')">❄️ Поймай снежинку</button>
+  <button class="nav-btn" onclick="showGame('decorate')">🎄 Укрась ёлку</button>
+  <button class="nav-btn" onclick="showGame('memory')">🧠 Найди пару</button>
+</nav>
+
+<!-- Игра 1: Поймай снежинку -->
+<div class="game-container active" id="game-catch">
+  <h2 class="game-title">❄️ Поймай снежинку</h2>
+  <p class="game-info">Кликай по падающим снежинкам! У тебя 30 секунд.</p>
+  <div class="score-display">Счёт: <span id="catchScore">0</span> | Время: <span id="catchTime">30</span>с</div>
+  <div id="catchGame"></div>
+  <div style="text-align:center; margin-top:15px;">
+    <button class="nav-btn" onclick="startCatchGame()">▶ Начать игру</button>
+  </div>
+  <div id="catchResult"></div>
+</div>
+
+<!-- Игра 2: Укрась ёлку -->
+<div class="game-container" id="game-decorate">
+  <h2 class="game-title">🎄 Укрась ёлку</h2>
+  <p class="game-info">Выбери украшение и кликни на ёлку, чтобы разместить его.</p>
+  <div class="ornament-palette" id="ornamentPalette"></div>
+  <div class="tree-area" id="treeArea">
+    <svg class="tree-svg" viewBox="0 0 350 450">
+      <!-- Ёлка -->
+      <polygon points="175,30 80,180 270,180" fill="#1a5a1a" stroke="#2d7a2d" stroke-width="2"/>
+      <polygon points="175,120 60,280 290,280" fill="#1a5a1a" stroke="#2d7a2d" stroke-width="2"/>
+      <polygon points="175,220 40,400 310,400" fill="#1a5a1a" stroke="#2d7a2d" stroke-width="2"/>
+      <!-- Ствол -->
+      <rect x="155" y="400" width="40" height="40" fill="#5a3a1a" rx="3"/>
+      <!-- Звезда -->
+      <polygon points="175,10 168,30 182,30" fill="#ffd700" stroke="#ffaa00" stroke-width="1"/>
+    </svg>
+  </div>
+  <button class="reset-btn" onclick="resetTree()">🔄 Очистить ёлку</button>
+</div>
+
+<!-- Игра 3: Найди пару -->
+<div class="game-container" id="game-memory">
+  <h2 class="game-title">🧠 Найди пару</h2>
+  <p class="game-info">Найди все пары новогодних символов!</p>
+  <div class="timer-display">Ходы: <span id="memoryMoves">0</span> | Пары: <span id="memoryPairs">0</span>/8</div>
+  <div class="memory-grid" id="memoryGrid"></div>
+  <div style="text-align:center;">
+    <button class="nav-btn" onclick="initMemoryGame()">🔄 Новая игра</button>
+  </div>
+  <div id="memoryResult"></div>
+</div>
+
+<footer>
+  <p>✨ С Наступающим Новым 2027 Годом! ✨</p>
+</footer>
+
+<script>
+  // === СНЕГ НА ФОНЕ ===
+  function createBackgroundSnow() {
+    const snow = document.createElement('div');
+    snow.className = 'snowflake';
+    snow.textContent = ['❄','❅','❆'][Math.floor(Math.random()*3)];
+    snow.style.left = Math.random()*100+'vw';
+    snow.style.fontSize = (Math.random()*15+8)+'px';
+    snow.style.animationDuration = (Math.random()*6+6)+'s';
+    snow.style.opacity = Math.random()*0.6+0.2;
+    document.body.appendChild(snow);
+    setTimeout(()=>snow.remove(), 12000);
+  }
+  setInterval(createBackgroundSnow, 400);
+  
+  // === ГИРЛЯНДА ===
+  const lightsBar = document.getElementById('lightsBar');
+  for(let i=0;i<35;i++){
+    const d=document.createElement('div');
+    d.className='light-dot';
+    lightsBar.appendChild(d);
+  }
+  
+  // === НАВИГАЦИЯ ===
+  function showGame(name){
+    document.querySelectorAll('.game-container').forEach(g=>g.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+    document.getElementById('game-'+name).classList.add('active');
+    event.target.classList.add('active');
+    
+    if(name==='memory' && !memoryInitialized) initMemoryGame();
+    if(name==='decorate') initDecorateGame();
+  }
+  
+  // ============================
+  // ИГРА 1: ПОЙМАЙ СНЕЖИНКУ
+  // ============================
+  let catchScore=0, catchTimer=null, catchInterval=null, catchRunning=false;
+  const catchEmojis=['❄️','❅','❆','⭐','🎁','🔔'];
+  
+  function startCatchGame(){
+    if(catchRunning) return;
+    catchRunning=true;
+    catchScore=0;
+    document.getElementById('catchScore').textContent='0';
+    document.getElementById('catchResult').innerHTML='';
+    const gameArea=document.getElementById('catchGame');
+    gameArea.innerHTML='';
+    
+    let timeLeft=30;
+    document.getElementById('catchTime').textContent=timeLeft;
+    
+    catchTimer=setInterval(()=>{
+      timeLeft--;
+      document.getElementById('catchTime').textContent=timeLeft;
+      if(timeLeft<=0){
+        clearInterval(catchTimer);
+        clearInterval(catchInterval);
+        catchRunning=false;
+        document.getElementById('catchResult').innerHTML=`<div class="win-message">🎉 Игра окончена! Твой счёт: ${catchScore} ❄️</div>`;
+      }
+    },1000);
+    
+    catchInterval=setInterval(()=>{
+      if(!catchRunning) return;
+      spawnSnowflake(gameArea);
+    },600);
+    
+    // Сразу несколько
+    for(let i=0;i<3;i++) spawnSnowflake(gameArea);
+  }
+  
+  function spawnSnowflake(area){
+    const sf=document.createElement('div');
+    sf.className='falling-snow';
+    sf.textContent=catchEmojis[Math.floor(Math.random()*catchEmojis.length)];
+    sf.style.left=Math.random()*(area.offsetWidth-40)+'px';
+    sf.style.top='-40px';
+    
+    const speed=Math.random()*3+2;
+    let pos=-40;
+    
+    sf.addEventListener('click',()=>{
+      if(sf.classList.contains('caught')) return;
+      sf.classList.add('caught');
+      catchScore++;
+      document.getElementById('catchScore').textContent=catchScore;
+      setTimeout(()=>sf.remove(),300);
+    });
+    
+    area.appendChild(sf);
+    
+    const anim=setInterval(()=>{
+      pos+=speed;
+      sf.style.top=pos+'px';
+      if(pos>area.offsetHeight){
+        clearInterval(anim);
+        sf.remove();
+      }
+    },20);
+  }
+  
+  // ============================
+  // ИГРА 2: УКРАСЬ ЁЛКУ
+  // ============================
+  const ornaments=['🔴','🟡','🔵','⭐','🎀','🔔','❄️','🍬'];
+  let selectedOrnament='🔴';
+  let decorateInitialized=false;
+  
+  function initDecorateGame(){
+    if(decorateInitialized) return;
+    decorateInitialized=true;
+    
+    const palette=document.getElementById('ornamentPalette');
+    ornaments.forEach((o,i)=>{
+      const btn=document.createElement('div');
+      btn.className='ornament-btn'+(i===0?' selected':'');
+      btn.textContent=o;
+      btn.onclick=()=>{
+        document.querySelectorAll('.ornament-btn').forEach(b=>b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedOrnament=o;
+      };
+      palette.appendChild(btn);
+    });
+    
+    const treeArea=document.getElementById('treeArea');
+    treeArea.addEventListener('click',(e)=>{
+      if(e.target.closest('.placed-ornament')) return;
+      const rect=treeArea.getBoundingClientRect();
+      const x=e.clientX-rect.left-15;
+      const y=e.clientY-rect.top-15;
+      
+      // Проверка что клик внутри треугольников ёлки (упрощённо)
+      const orn=document.createElement('div');
+      orn.className='placed-ornament';
+      orn.textContent=selectedOrnament;
+      orn.style.left=x+'px';
+      orn.style.top=y+'px';
+      
+      // Drag
+      let isDragging=false, startX, startY, origX, origY;
+      
+      orn.addEventListener('mousedown',(ev)=>{
+        isDragging=true;
+        startX=ev.clientX;
+        startY=ev.clientY;
+        origX=parseInt(orn.style.left);
+        origY=parseInt(orn.style.top);
+        ev.preventDefault();
+      });
+      
+      document.addEventListener('mousemove',(ev)=>{
+        if(!isDragging) return;
+        const dx=ev.clientX-startX;
+        const dy=ev.clientY-startY;
+        orn.style.left=(origX+dx)+'px';
+        orn.style.top=(origY+dy)+'px';
+      });
+      
+      document.addEventListener('mouseup',()=>{
+        isDragging=false;
+      });
+      
+      treeArea.appendChild(orn);
+    });
+  }
+  
+  function resetTree(){
+    document.querySelectorAll('.placed-ornament').forEach(o=>o.remove());
+  }
+  
+  // ============================
+  // ИГРА 3: НАЙДИ ПАРУ
+  // ============================
+  const memorySymbols=['🎄','🎅','🎁','❄️','🔔','⭐','🦌','🍪'];
+  let memoryCards=[], flippedCards=[], matchedPairs=0, moves=0, memoryInitialized=false, memoryLocked=false;
+  
+  function initMemoryGame(){
+    memoryInitialized=true;
+    matchedPairs=0;
+    moves=0;
+    flippedCards=[];
+    memoryLocked=false;
+    document.getElementById('memoryMoves').textContent='0';
+    document.getElementById('memoryPairs').textContent='0';
+    document.getElementById('memoryResult').innerHTML='';
+    
+    const grid=document.getElementById('memoryGrid');
+    grid.innerHTML='';
+    
+    // Создаём пары и перемешиваем
+    const pairs=[...memorySymbols,...memorySymbols];
+    pairs.sort(()=>Math.random()-0.5);
+    
+    pairs.forEach((symbol,i)=>{
+      const card=document.createElement('div');
+      card.className='memory-card';
+      card.dataset.symbol=symbol;
+      card.dataset.index=i;
+      card.textContent='?';
+      
+      card.addEventListener('click',()=>flipCard(card));
+      grid.appendChild(card);
+    });
+  }
+  
+  function flipCard(card){
+    if(memoryLocked || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+    
+    card.classList.add('flipped');
+    card.textContent=card.dataset.symbol;
+    flippedCards.push(card);
+    
+    if(flippedCards.length===2){
+      moves++;
+      document.getElementById('memoryMoves').textContent=moves;
+      memoryLocked=true;
+      
+      if(flippedCards[0].dataset.symbol===flippedCards[1].dataset.symbol){
+        // Совпадение
+        flippedCards.forEach(c=>{
+          c.classList.add('matched');
+          c.classList.remove('flipped');
+        });
+        matchedPairs++;
+        document.getElementById('memoryPairs').textContent=matchedPairs;
+        flippedCards=[];
+        memoryLocked=false;
+        
+        if(matchedPairs===8){
+          document.getElementById('memoryResult').innerHTML=`<div class="win-message">🎉 Поздравляем! Ты нашёл все пары за ${moves} ходов!</div>`;
+        }
+      } else {
+        // Не совпали
+        setTimeout(()=>{
+          flippedCards.forEach(c=>{
+            c.classList.remove('flipped');
+            c.textContent='?';
+          });
+          flippedCards=[];
+          memoryLocked=false;
+        },800);
+      }
+    }
+  }
+  
+  // Инициализация первой игры
+  // Ничего не запускаем автоматически, ждём клика пользователя
+</script>
+
+</body>
+</html>
